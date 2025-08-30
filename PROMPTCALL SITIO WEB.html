@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PromptCall — Fast Secure Customer Messaging</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <!-- Header -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between p-4">
+      <div class="flex items-center gap-3">
+        <img src="5801fff3-2ec1-4ead-9fbc-94d63e65a4d9.png" alt="PromptCall logo" class="w-12 h-12 object-contain"/>
+        <span class="text-xl font-semibold text-purple-700">PromptCall</span>
+      </div>
+      <nav class="hidden md:flex gap-6 text-gray-700">
+        <a href="#home" class="hover:text-purple-600">Home</a>
+        <a href="#services" class="hover:text-purple-600">Services</a>
+        <a href="#pqrs" class="hover:text-purple-600">PQRS</a>
+        <a href="#security" class="hover:text-purple-600">Security</a>
+        <a href="#contact" class="hover:text-purple-600">Contact</a>
+      </nav>
+      <button onclick="openModal()" class="bg-purple-600 text-white px-4 py-2 rounded-full shadow hover:bg-purple-700">Replies in &lt;5 minutes</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="max-w-6xl mx-auto p-6">
+    <section class="grid md:grid-cols-2 gap-8 items-center bg-gradient-to-r from-white to-purple-50 rounded-lg p-8 mt-6 shadow-sm">
+      <div>
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">Fast, Secure, and Smart Communication</h1>
+        <p class="text-gray-600 mb-6">PromptCall helps your business improve efficiency with AI-driven messaging and real-time customer support. Trusted integration with Bank of America for enterprise-grade security.</p>
+        <div class="flex gap-4">
+          <a href="#pqrs" class="inline-block bg-purple-600 text-white px-6 py-3 rounded-lg shadow hover:bg-purple-700">Get Started Now</a>
+          <button onclick="openModal()" class="inline-block border border-purple-600 text-purple-600 px-6 py-3 rounded-lg hover:bg-purple-50">Request a Demo</button>
+        </div>
+      </div>
+      <div class="flex justify-center">
+        <img src="hero-chat.png" alt="chat illustration" class="w-80 h-56 object-contain"/>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="mt-10">
+      <h2 class="text-2xl font-semibold text-purple-700 mb-4">Our Solutions</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-5 rounded-lg shadow-sm text-center">💬 <strong>AI Chatbot Assistance</strong><div class="text-sm text-gray-500">Automated, fast, and accurate responses</div></div>
+        <div class="bg-white p-5 rounded-lg shadow-sm text-center">🤝 <strong>Agent Escalation</strong><div class="text-sm text-gray-500">Seamless bot-to-human handoff</div></div>
+        <div class="bg-white p-5 rounded-lg shadow-sm text-center">📦 <strong>PQRS Management</strong><div class="text-sm text-gray-500">Petitions, Complaints, Claims, Suggestions</div></div>
+        <div class="bg-white p-5 rounded-lg shadow-sm text-center">🔐 <strong>Enterprise Security</strong><div class="text-sm text-gray-500">End-to-end encryption & audits</div></div>
+      </div>
+    </section>
+
+    <!-- PQRS Form -->
+    <section id="pqrs" class="mt-10 bg-white p-6 rounded-lg shadow-sm max-w-3xl">
+      <h2 class="text-xl font-semibold text-purple-700 mb-4">Submit a Petition / Complaint / Claim / Suggestion</h2>
+      <form id="pqrsForm" class="space-y-4">
+        <input type="text" id="fullName" placeholder="Full name" class="w-full border rounded p-3" required/>
+        <input type="email" id="email" placeholder="Email address" class="w-full border rounded p-3" required/>
+        <select id="type" class="w-full border rounded p-3" required>
+          <option value="">Select type</option>
+          <option value="petition">Petition</option>
+          <option value="complaint">Complaint</option>
+          <option value="claim">Claim</option>
+          <option value="suggestion">Suggestion</option>
+        </select>
+        <textarea id="message" placeholder="Write your message..." class="w-full border rounded p-3 h-32" required></textarea>
+        <div class="flex gap-3">
+          <button type="submit" class="bg-purple-600 text-white px-6 py-2 rounded-lg">Submit</button>
+          <button type="button" onclick="generateSampleTicket()" class="border border-gray-300 px-4 py-2 rounded-lg">Quick Ticket (demo)</button>
+        </div>
+      </form>
+      <p id="ticketMsg" class="mt-4 text-green-700 font-medium hidden"></p>
+
+      <details class="mt-4">
+        <summary class="font-semibold">View submitted PQRS (local)</summary>
+        <div id="storedList" class="mt-2 text-sm text-gray-600"></div>
+      </details>
+    </section>
+
+    <!-- Scripts PQR Example -->
+    <section class="mt-10 bg-gray-50 p-6 rounded-lg shadow-sm">
+      <h2 class="text-xl font-semibold text-purple-700 mb-4">Example Conversations</h2>
+      <div class="flex gap-3 flex-wrap">
+        <button onclick="showChat('c1')" class="bg-purple-600 text-white px-4 py-2 rounded">Security question</button>
+        <button onclick="showChat('c2')" class="bg-purple-600 text-white px-4 py-2 rounded">Delay complaint</button>
+      </div>
+
+      <div id="c1" class="mt-4 hidden bg-white p-4 rounded shadow-sm">
+        <p><strong>Customer:</strong> Hi, what happens to my personal data when I use your service?</p>
+        <p><strong>Agent:</strong> Hi! Your information is fully protected. We use end-to-end encryption, regular audits, and follow Bank of America security standards. You can request a security report for your case anytime.</p>
+      </div>
+      <div id="c2" class="mt-4 hidden bg-white p-4 rounded shadow-sm">
+        <p><strong>Customer:</strong> I'm unhappy — it took 12 minutes to get a reply.</p>
+        <p><strong>Agent:</strong> We sincerely apologize. Our SLA is under 5 minutes. The delay was due to a system update and it's resolved. We'll activate a priority channel for you on future requests.</p>
+      </div>
+    </section>
+
+    <!-- Contact & Security -->
+    <section id="security" class="mt-10 grid md:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded shadow-sm">
+        <h3 class="font-semibold text-purple-700 mb-2">Security</h3>
+        <p class="text-sm text-gray-600">End-to-end encrypted channels, fraud detection and alerting, supervisor approval flows for high-risk requests.</p>
+      </div>
+      <div id="contact" class="bg-white p-6 rounded shadow-sm">
+        <h3 class="font-semibold text-purple-700 mb-2">Contact</h3>
+        <p class="text-sm text-gray-600">Headquarters: Bogotá, Colombia</p>
+        <p class="text-sm text-gray-600">Email: support@promptcall.com</p>
+        <p class="text-sm text-gray-600">Phone: +57 300 000 0000</p>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold text-purple-700 mb-4">Testimonials</h2>
+      <div class="grid md:grid-cols-2 gap-4">
+        <blockquote class="bg-white p-4 rounded shadow-sm italic">“I've never received such a fast and clear response. The service exceeded my expectations.” — Financial client</blockquote>
+        <blockquote class="bg-white p-4 rounded shadow-sm italic">“They resolved my issue in under 3 minutes with security and friendly service.” — Enterprise user</blockquote>
+      </div>
+    </section>
+
+    <footer class="mt-12 py-8 text-center text-sm text-gray-500">
+      © 2025 PromptCall — All rights reserved.
+    </footer>
+  </main>
+
+  <!-- Modal (simple) -->
+  <div id="modal" class="fixed inset-0 hidden items-center justify-center bg-black bg-opacity-40 z-50">
+    <div class="bg-white p-6 rounded-lg shadow-lg w-96">
+      <h3 class="text-lg font-semibold mb-3">Request a demo / Contact us</h3>
+      <input id="modalName" placeholder="Full name" class="w-full border rounded p-2 mb-2"/>
+      <input id="modalEmail" placeholder="Email" class="w-full border rounded p-2 mb-2"/>
+      <textarea id="modalMsg" placeholder="Message" class="w-full border rounded p-2 mb-3"></textarea>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal()" class="px-3 py-2 border rounded">Cancel</button>
+        <button onclick="submitModal()" class="px-3 py-2 bg-purple-600 text-white rounded">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Modal controls
+    function openModal() { document.getElementById('modal').classList.remove('hidden'); document.getElementById('modal').classList.add('flex'); }
+    function closeModal() { document.getElementById('modal').classList.add('hidden'); document.getElementById('modal').classList.remove('flex'); }
+    function submitModal(){
+      const name = document.getElementById('modalName').value;
+      const email = document.getElementById('modalEmail').value;
+      alert('Thanks, ' + (name || 'there') + '! We got your message. We will contact ' + (email || 'you') + '.');
+      closeModal();
+    }
+
+    // PQRS form handling + localStorage
+    const form = document.getElementById('pqrsForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = {
+        id: 'PC-' + Math.floor(Math.random()*900000 + 100000),
+        name: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        type: document.getElementById('type').value,
+        message: document.getElementById('message').value,
+        date: new Date().toISOString()
+      };
+      // save locally
+      let stored = JSON.parse(localStorage.getItem('promptcall_pqrs') || '[]');
+      stored.push(data);
+      localStorage.setItem('promptcall_pqrs', JSON.stringify(stored));
+      // show ticket
+      const msg = document.getElementById('ticketMsg');
+      msg.innerText = '✅ Submitted. Your ticket ID is: ' + data.id;
+      msg.classList.remove('hidden');
+      // update list
+      renderStored();
+      form.reset();
+    });
+
+    function generateSampleTicket(){
+      const id = 'PC-' + Math.floor(Math.random()*900000 + 100000);
+      const msg = document.getElementById('ticketMsg');
+      msg.innerText = '✅ Demo ticket: ' + id;
+      msg.classList.remove('hidden');
+    }
+
+    function renderStored(){
+      const list = document.getElementById('storedList');
+      const stored = JSON.parse(localStorage.getItem('promptcall_pqrs') || '[]');
+      if(stored.length === 0){ list.innerHTML = '<div class="text-gray-500">No saved PQRS yet (local).</div>'; return; }
+      list.innerHTML = '<ul class="space-y-2">' + stored.map(s => `<li class="border rounded p-2"><strong>${s.id}</strong> — ${s.type} — ${s.name} <div class="text-xs text-gray-500">${new Date(s.date).toLocaleString()}</div></li>`).join('') + '</ul>';
+    }
+
+    // Example chats
+    function showChat(id){
+      ['c1','c2'].forEach(i => { document.getElementById(i).classList.add('hidden'); });
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    }
+
+    // init
+    renderStored();
+  </script>
+</body>
+</html>
